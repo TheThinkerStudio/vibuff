@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#030906" />
   <meta name="description" content="VitalFit: lịch tập cá nhân, phòng tập liên kết, huấn luyện viên và cửa hàng đồ tập." />
   <title>VitalFit — Tập đúng, sống khỏe</title>
-  <link rel="stylesheet" href="home.css?v=1.0.0" />
+  <link rel="stylesheet" href="home.css?v=1.1.0" />
 </head>
 <body>
   <header class="nav" id="top">
@@ -109,6 +109,13 @@
           <label>Họ tên / tên phòng tập<input name="name" required maxlength="120" /></label>
           <label>Số điện thoại / Zalo<input name="phone" required minlength="6" maxlength="30" inputmode="tel" /></label>
           <label>Khu vực<input name="area" maxlength="120" placeholder="VD: Quận 7, TP.HCM" /></label>
+          <div class="pt-fields" id="ptFields" hidden>
+            <p class="small criteria" id="ptCriteria"></p>
+            <label>Chuyên môn<input name="specialty" maxlength="120" placeholder="VD: Tăng cơ, giảm mỡ, yoga" /></label>
+            <label>Số năm kinh nghiệm<input name="experience_years" type="number" min="0" max="60" step="1" /></label>
+            <label>Chứng chỉ<input name="certificate" maxlength="300" placeholder="Tên chứng chỉ, nơi cấp, hoặc link ảnh chứng chỉ" /></label>
+            <label>Link liên hệ (Zalo, Facebook…)<input name="contact_url" type="url" maxlength="300" placeholder="https://" /></label>
+          </div>
           <label>Lời nhắn<textarea name="message" maxlength="1000" placeholder="Mục tiêu, nhu cầu hoặc giới thiệu ngắn"></textarea></label>
           <button class="btn btn-primary full" type="submit">Gửi đăng ký</button>
         </form>
@@ -139,7 +146,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="config.js"></script>
   <script src="shop-config.js"></script>
-  <script src="common.js?v=1.0.0"></script>
-  <script src="home.js?v=1.0.0"></script>
+  <script src="common.js?v=1.1.0"></script>
+  <script src="home.js?v=1.1.0"></script>
 </body>
 </html>

@@ -190,11 +190,25 @@
     if (state.sample) return toast('Trang đang ở chế độ xem trước, chưa nhận đăng ký thật.', true);
     const btn = form.querySelector('[type=submit]'); btn.disabled = true;
     try {
-      await window.VF.request('/rest/v1/partner_requests', 'POST', { kind: f.kind, name: f.name.trim(), phone: f.phone.trim(), area: f.area.trim() || null, message: f.message.trim() || null });
-      form.reset(); toast('Đã gửi! VitalFit sẽ liên hệ với bạn sớm.');
+      const row = { kind: f.kind, name: f.name.trim(), phone: f.phone.trim(), area: f.area.trim() || null, message: f.message.trim() || null };
+      if (f.kind === 'pt') Object.assign(row, { specialty: f.specialty.trim() || null, experience_years: f.experience_years === '' ? null : Math.round(Number(f.experience_years)), certificate: f.certificate.trim() || null, contact_url: f.contact_url.trim() || null });
+      await window.VF.request('/rest/v1/partner_requests', 'POST', row);
+      form.reset(); syncJoinKind(); toast('Đã gửi! VitalFit sẽ liên hệ với bạn sớm.');
     } catch (err) { toast(err.message || 'Gửi thất bại, thử lại sau.', true); }
     btn.disabled = false;
   });
+
+  /* Form đăng ký: PT có thêm trường hồ sơ và tiêu chuẩn */
+  const ptMin = Number(SHOP.ptMinYears) || 0;
+  $('#ptCriteria').textContent = `Tiêu chuẩn nhận PT: ${ptMin ? `từ ${ptMin} năm kinh nghiệm` : 'không yêu cầu số năm kinh nghiệm'}${SHOP.ptRequireCertificate ? ' và có chứng chỉ huấn luyện' : ''}. Hồ sơ đạt chuẩn sẽ được duyệt và hiện trên trang.`;
+  function syncJoinKind() {
+    const isPt = ($('#joinForm').elements.kind.value || 'gymer') === 'pt';
+    $('#ptFields').hidden = !isPt;
+    $('#joinForm').elements.experience_years.required = isPt && ptMin > 0;
+    $('#joinForm').elements.certificate.required = isPt && !!SHOP.ptRequireCertificate;
+  }
+  $('#joinForm').addEventListener('change', (e) => { if (e.target.name === 'kind') syncJoinKind(); });
+  syncJoinKind();
 
   /* Khởi động */
   $('#year').textContent = new Date().getFullYear();

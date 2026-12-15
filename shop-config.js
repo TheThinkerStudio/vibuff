@@ -8,4 +8,7 @@ window.VITALFIT_SHOP = {
   hotline: '',
   // Phí giao hàng cố định (đồng). 0 = miễn phí.
   shippingFee: 0,
+  // Tiêu chuẩn nhận PT: số năm kinh nghiệm tối thiểu và có bắt buộc chứng chỉ hay không.
+  ptMinYears: 1,
+  ptRequireCertificate: true,
 };

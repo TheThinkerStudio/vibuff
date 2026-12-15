@@ -1,0 +1,3 @@
+-- ĐÃ CHẠY trên Supabase vitalfit-neon ngày 15/12/2026, không cần chạy lại.
+-- Thêm hồ sơ PT vào đơn đăng ký, hàm duyệt PT và hàm thống kê cho trang Quản lý.
+-- (Nội dung giống migration vitalfit_home_stats_pt_review trên Supabase)

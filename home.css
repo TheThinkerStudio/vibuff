@@ -108,3 +108,5 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}bu
   .hero-stats{grid-template-columns:repeat(3,1fr)}.hero-stats div{padding:12px}.hero-stats strong{font-size:26px}.hero-stats span{font-size:11px}
 }
 @media(max-width:520px){.hero{border-radius:20px;margin:12px 12px 0}.grid.four{grid-template-columns:1fr 1fr}.product .pad{padding:12px}.product h3{font-size:15px}.price b{font-size:17px}.product .btn{font-size:13px;padding:10px 8px}.pt{padding:14px}.pt-img{width:64px;height:64px}}
+.pt-fields{display:grid;gap:14px;padding:14px;border:1px dashed #2b6b46;border-radius:14px}
+.criteria{color:var(--warn)}

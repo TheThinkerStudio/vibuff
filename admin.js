@@ -6,6 +6,7 @@
 
   // Mỗi mục quản lý: bảng, cột hiển thị, các trường trong form.
   const SECTIONS = {
+    stats: { label: 'Thống kê' },
     products: {
       label: 'Sản phẩm', table: 'shop_products', order: 'sort_order.asc,created_at.desc',
       title: (r) => r.name, sub: (r) => [r.category, r.sale_price != null ? `${money(r.sale_price)} (gốc ${money(r.price)})` : money(r.price), r.stock == null ? 'Không giới hạn' : `Kho: ${r.stock}`].filter(Boolean).join(' · '),
@@ -34,13 +35,25 @@
         ['bio', 'Giới thiệu ngắn', 'textarea'], ['is_active', 'Hiện trên trang', 'bool'],
       ],
     },
-    requests: { label: 'Đăng ký liên kết', table: 'partner_requests', order: 'created_at.desc' },
+    ptreview: { label: 'Duyệt PT', table: 'partner_requests', order: 'created_at.desc', filter: '&kind=eq.pt' },
+    requests: { label: 'Đăng ký liên kết', table: 'partner_requests', order: 'created_at.desc', filter: '&kind=neq.pt' },
   };
   const ORDER_STATUS = { new: 'Mới', confirmed: 'Đã xác nhận', shipping: 'Đang giao', done: 'Hoàn tất', cancelled: 'Đã hủy' };
   const REQ_KIND = { gym: 'Phòng tập', pt: 'PT', gymer: 'Gymer' };
   const REQ_STATUS = { new: 'Mới', contacted: 'Đã liên hệ', done: 'Xong' };
+  const PT_STATUS = { new: 'Chờ duyệt', contacted: 'Đã liên hệ', approved: 'Đã nhận', rejected: 'Từ chối' };
+  const SHOP = window.VITALFIT_SHOP || {};
+  const PT_MIN = Number(SHOP.ptMinYears) || 0;
+  // Kiểm tra hồ sơ PT theo tiêu chuẩn trong shop-config.js, trả về danh sách lý do chưa đạt.
+  function ptGaps(r) {
+    const gaps = [];
+    if (PT_MIN && !(Number(r.experience_years) >= PT_MIN)) gaps.push(`cần từ ${PT_MIN} năm kinh nghiệm`);
+    if (SHOP.ptRequireCertificate && !String(r.certificate || '').trim()) gaps.push('chưa có chứng chỉ');
+    if (!String(r.specialty || '').trim()) gaps.push('chưa ghi chuyên môn');
+    return gaps;
+  }
 
-  const state = { tab: 'products', rows: {}, editing: null, gyms: [], missing: false };
+  const state = { tab: 'stats', stats: null, rows: {}, editing: null, gyms: [], missing: false };
 
   /* Đăng nhập */
   function renderLogin(msg) {
@@ -69,13 +82,17 @@
     try { ok = await db.rpc('is_app_admin', {}); } catch (e) { session.write(null); return renderLogin('Phiên đăng nhập hết hạn, đăng nhập lại nhé.'); }
     if (!ok) { await signOut(); return renderLogin('Tài khoản này không có quyền quản lý.'); }
     document.getElementById('logout').hidden = false;
+    await refreshBadges();
     await loadTab();
   }
+
+  async function refreshBadges() { try { state.stats = await db.rpc('admin_stats', {}); } catch { /* bảng thống kê chưa có */ } }
 
   async function loadTab() {
     const s = SECTIONS[state.tab];
     try {
-      state.rows[state.tab] = await db.list(s.table, `select=*&order=${s.order}&limit=300`);
+      if (state.tab === 'stats') { state.stats = await db.rpc('admin_stats', {}); state.missing = false; return render(); }
+      state.rows[state.tab] = await db.list(s.table, `select=*&order=${s.order}&limit=300${s.filter || ''}`);
       if (state.tab === 'trainers' || !state.gyms.length) state.gyms = await db.list('partner_gyms', 'select=id,name&order=name.asc');
       state.missing = false;
     } catch (e) {
@@ -88,10 +105,13 @@
   /* Giao diện */
   function render() {
     const s = SECTIONS[state.tab];
-    const newOrders = (state.rows.orders || []).filter((o) => o.status === 'new').length;
-    const tabs = Object.entries(SECTIONS).map(([k, v]) => `<button data-tab="${k}" class="${k === state.tab ? 'active' : ''}">${v.label}${k === 'orders' && newOrders ? `<span class="n">${newOrders}</span>` : ''}</button>`).join('');
+    const t = (state.stats && state.stats.totals) || {};
+    const badge = { orders: t.pending_orders, ptreview: t.pt_pending };
+    const tabs = Object.entries(SECTIONS).map(([k, v]) => `<button data-tab="${k}" class="${k === state.tab ? 'active' : ''}">${v.label}${badge[k] ? `<span class="n">${badge[k]}</span>` : ''}</button>`).join('');
     let body = '';
     if (state.missing) body = '<p class="notice">Bảng dữ liệu cho mục này chưa được tạo trên Supabase. Chạy file supabase/trang-chu.sql một lần là xong.</p>';
+    else if (state.tab === 'stats') body = renderStats();
+    else if (state.tab === 'ptreview') body = renderPtReview();
     else if (state.tab === 'orders') body = renderOrders();
     else if (state.tab === 'requests') body = renderRequests();
     else body = renderList(s);
@@ -162,6 +182,66 @@
         </div>`).join('') : '<p class="empty">Chưa có đăng ký nào.</p>'}</div>`;
   }
 
+  /* Thống kê tăng trưởng */
+  function growth(series, key) {
+    const n = series.length, cur = n ? series[n - 1][key] : 0, prev = n > 1 ? series[n - 2][key] : 0;
+    if (!prev) return cur ? '<span class="up">mới so với tháng trước</span>' : '<span class="muted">chưa có số liệu tháng trước</span>';
+    const pct = Math.round(((cur - prev) / prev) * 100);
+    return `<span class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct)}% so với tháng trước</span>`;
+  }
+  function bars(series, key, fmt = (v) => v) {
+    const max = Math.max(1, ...series.map((m) => m[key]));
+    return `<div class="bars">${series.map((m) => `<div class="bar-col" title="${esc(m.month)}: ${esc(fmt(m[key]))}"><span class="v">${esc(fmt(m[key]))}</span><i style="height:${Math.round((m[key] / max) * 100)}%"></i><small>${esc(m.month.slice(0, 2))}</small></div>`).join('')}</div>`;
+  }
+  function renderStats() {
+    const st = state.stats; if (!st) return '<p class="empty">Đang tải…</p>';
+    const t = st.totals, m = st.monthly || [];
+    const short = (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1).replace('.0', '')}tr` : v >= 1e3 ? `${Math.round(v / 1e3)}k` : v);
+    const kpi = (label, value, sub) => `<div class="kpi card"><span class="muted small">${label}</span><strong>${value}</strong><small>${sub || ''}</small></div>`;
+    const chart = (title, key, fmt) => `<div class="card chart"><div class="chart-head"><b>${title}</b><small>${growth(m, key)}</small></div>${bars(m, key, fmt)}</div>`;
+    return `
+      <div class="toolbar"><p class="muted">Số liệu 6 tháng gần nhất</p><button class="btn btn-sm btn-ghost" data-reload>Tải lại</button></div>
+      <div class="kpis">
+        ${kpi('Người dùng app', t.users, `${t.active_users_30d} người tập trong 30 ngày`)}
+        ${kpi('Buổi tập đã ghi', t.workouts, '')}
+        ${kpi('Doanh thu (đơn hoàn tất)', money(t.revenue), `${t.orders} đơn · ${t.pending_orders} đang xử lý`)}
+        ${kpi('Đối tác', `${t.gyms} phòng · ${t.trainers} PT`, `${t.products} sản phẩm đang bán`)}
+        ${kpi('Đăng ký chờ xử lý', t.requests_new, `${t.pt_pending} hồ sơ PT chờ duyệt`)}
+      </div>
+      <div class="charts">
+        ${chart('Người dùng mới', 'users')}
+        ${chart('Người tập trong tháng', 'active_users')}
+        ${chart('Buổi tập', 'workouts')}
+        ${chart('Đơn hàng', 'orders')}
+        ${chart('Doanh thu', 'revenue', short)}
+        ${chart('Đăng ký liên kết', 'requests')}
+      </div>`;
+  }
+
+  /* Duyệt hồ sơ PT */
+  function renderPtReview() {
+    const rows = state.rows.ptreview || [];
+    const crit = `Tiêu chuẩn: ${PT_MIN ? `từ ${PT_MIN} năm kinh nghiệm` : 'không yêu cầu kinh nghiệm'}${SHOP.ptRequireCertificate ? ', có chứng chỉ' : ''}, có ghi chuyên môn. Đổi tiêu chuẩn trong shop-config.js.`;
+    return `<div class="toolbar"><p class="muted small">${crit}</p><button class="btn btn-sm btn-ghost" data-reload>Tải lại</button></div>
+      <div class="items">${rows.length ? rows.map((r) => {
+        const gaps = ptGaps(r), done = r.status === 'approved' || r.status === 'rejected';
+        return `
+        <div class="order">
+          <div class="order-top"><b>${esc(r.name)}</b><span class="status ${r.status === 'approved' ? '' : r.status === 'rejected' ? 'cancelled' : 'new'}">${esc(PT_STATUS[r.status] || r.status)}</span></div>
+          <p class="small muted">${new Date(r.created_at).toLocaleString('vi-VN')} · <a class="accent" href="tel:${esc(r.phone)}">${esc(r.phone)}</a>${r.area ? ` · ${esc(r.area)}` : ''}</p>
+          <p class="small">Chuyên môn: <b>${esc(r.specialty || '—')}</b> · Kinh nghiệm: <b>${r.experience_years != null ? `${Number(r.experience_years)} năm` : '—'}</b></p>
+          <p class="small">Chứng chỉ: ${esc(r.certificate || '—')}${safeUrl(r.contact_url) ? ` · <a class="accent" href="${esc(safeUrl(r.contact_url))}" target="_blank" rel="noopener">Link liên hệ</a>` : ''}</p>
+          ${r.message ? `<p class="small muted">${esc(r.message)}</p>` : ''}
+          ${done ? '' : `<p class="small ${gaps.length ? 'gap' : 'ok'}">${gaps.length ? `Chưa đủ tiêu chuẩn: ${esc(gaps.join(', '))}` : '✓ Đủ tiêu chuẩn'}</p>
+          <div class="row-actions">
+            <button class="btn btn-sm btn-primary" data-approve="${esc(r.id)}">${gaps.length ? 'Vẫn nhận' : 'Nhận PT'}</button>
+            ${r.status === 'new' ? `<button class="btn btn-sm btn-ghost" data-pt-status="contacted" data-id="${esc(r.id)}">Đã liên hệ</button>` : ''}
+            <button class="btn btn-sm btn-danger" data-pt-status="rejected" data-id="${esc(r.id)}">Từ chối</button>
+          </div>`}
+        </div>`;
+      }).join('') : '<p class="empty">Chưa có hồ sơ PT nào.</p>'}</div>`;
+  }
+
   /* Lưu dữ liệu */
   function collect(form, s) {
     const out = {};
@@ -184,6 +264,8 @@
       else if (t.dataset.edit) { state.editing = { ...rows.find((r) => r.id === t.dataset.edit) }; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       else if (t.hasAttribute('data-cancel')) { state.editing = null; render(); }
       else if (t.hasAttribute('data-reload')) await loadTab();
+      else if (t.dataset.approve) { t.disabled = true; await db.rpc('approve_pt_request', { p_id: t.dataset.approve }); toast('Đã nhận PT. Hồ sơ đã hiện trong tab PT và trên trang chủ.'); await refreshBadges(); await loadTab(); }
+      else if (t.dataset.ptStatus) { await db.update('partner_requests', t.dataset.id, { status: t.dataset.ptStatus }); toast('Đã cập nhật.'); await refreshBadges(); await loadTab(); }
       else if (t.dataset.toggle) { const r = rows.find((x) => x.id === t.dataset.toggle); await db.update(s.table, r.id, { is_active: r.is_active === false }); await loadTab(); }
       else if (t.dataset.del) {
         const r = rows.find((x) => x.id === t.dataset.del);
