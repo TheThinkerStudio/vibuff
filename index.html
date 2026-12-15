@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#030906" />
+  <meta name="description" content="VitalFit: lịch tập cá nhân, phòng tập liên kết, huấn luyện viên và cửa hàng đồ tập." />
+  <title>VitalFit — Tập đúng, sống khỏe</title>
+  <link rel="stylesheet" href="home.css?v=1.0.0" />
+</head>
+<body>
+  <header class="nav" id="top">
+    <a class="brand" href="#top"><span class="brand-mark">V</span>VITAL<b>FIT</b></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#san-pham">Lịch tập</a>
+      <a href="#phong-tap">Phòng tập</a>
+      <a href="#pt">PT</a>
+      <a href="#cong-dong">Liên kết</a>
+      <a href="#cua-hang">Cửa hàng</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartOpen" aria-label="Mở giỏ hàng">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu"><svg viewBox="0 0 24 24" class="ic"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">HỆ SINH THÁI FITNESS</p>
+        <h1>Tập đúng.<br/><em>Sống khỏe.</em><br/>Cùng nhau.</h1>
+        <p class="lead">VitalFit kết nối bạn với lịch tập cá nhân, phòng tập gần nhà, huấn luyện viên phù hợp và đồ tập chất lượng, tất cả ở một nơi.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://thethinkerstudio.github.io/vitalfit-health/" target="_blank" rel="noopener">Mở app lịch tập</a>
+          <a class="btn btn-ghost" href="#cua-hang">Xem cửa hàng</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statGyms">0</strong><span>Phòng tập liên kết</span></div>
+        <div><strong id="statPts">0</strong><span>Huấn luyện viên</span></div>
+        <div><strong id="statProducts">0</strong><span>Sản phẩm</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="san-pham">
+      <div class="product-card">
+        <div>
+          <p class="eyebrow">SẢN PHẨM CỦA VITALFIT</p>
+          <h2>VitalFit Lịch tập</h2>
+          <p class="muted">Ứng dụng web miễn phí để theo dõi buổi tập, số đo cơ thể, dinh dưỡng và sức khỏe. Mỗi ngày một nhóm cơ, có video hướng dẫn và mục tiêu tự động theo chỉ số của bạn.</p>
+          <ul class="ticks">
+            <li>Lịch tập 6 ngày theo nhóm cơ, ghi lại số hiệp và mức tạ</li>
+            <li>Biểu đồ cân nặng, vòng eo, vai, đùi, bắp chân</li>
+            <li>Nhật ký ăn uống, giấc ngủ, năng lượng</li>
+            <li>PT có thể theo dõi tiến độ học viên</li>
+          </ul>
+          <a class="btn btn-primary" href="https://thethinkerstudio.github.io/vitalfit-health/" target="_blank" rel="noopener">Dùng thử ngay</a>
+        </div>
+        <div class="phone">
+          <div class="phone-screen">
+            <small>HÔM NAY · NGÀY 2</small>
+            <b>Ngực &amp; tay sau</b>
+            <div class="bar"><i style="width:68%"></i></div>
+            <div class="row"><span>Bench press</span><span>4 × 8 · 60kg</span></div>
+            <div class="row"><span>Incline DB press</span><span>3 × 10 · 22kg</span></div>
+            <div class="row done"><span>Cable fly</span><span>✓</span></div>
+            <div class="row done"><span>Triceps pushdown</span><span>✓</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="phong-tap">
+      <div class="section-head">
+        <div><p class="eyebrow">PHÒNG TẬP LIÊN KẾT</p><h2>Tập ở đâu cũng có VitalFit</h2></div>
+        <input class="search" id="gymSearch" placeholder="Tìm theo khu vực, tên phòng tập…" />
+      </div>
+      <div class="grid three" id="gymList"></div>
+    </section>
+
+    <section class="section" id="pt">
+      <div class="section-head">
+        <div><p class="eyebrow">HUẤN LUYỆN VIÊN</p><h2>Chọn PT hợp với bạn</h2></div>
+      </div>
+      <div class="grid four" id="ptList"></div>
+    </section>
+
+    <section class="section" id="cong-dong">
+      <div class="join">
+        <div>
+          <p class="eyebrow">LIÊN KẾT VỚI VITALFIT</p>
+          <h2>Bạn là phòng tập, PT hay gymer?</h2>
+          <p class="muted">Phòng tập và PT được giới thiệu trên trang và app. Gymer được gợi ý PT, phòng tập gần nhà và ưu đãi riêng. Để lại thông tin, VitalFit sẽ liên hệ lại.</p>
+          <div class="join-points">
+            <div><b>Phòng tập</b><span>Hiện trên bản đồ, nhận khách từ cộng đồng</span></div>
+            <div><b>PT</b><span>Hồ sơ cá nhân, theo dõi học viên trong app</span></div>
+            <div><b>Gymer</b><span>Tìm PT, nhóm tập và ưu đãi thành viên</span></div>
+          </div>
+        </div>
+        <form class="card form" id="joinForm">
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="kind" value="gymer" checked /><span>Gymer</span></label>
+            <label><input type="radio" name="kind" value="pt" /><span>PT</span></label>
+            <label><input type="radio" name="kind" value="gym" /><span>Phòng tập</span></label>
+          </div>
+          <label>Họ tên / tên phòng tập<input name="name" required maxlength="120" /></label>
+          <label>Số điện thoại / Zalo<input name="phone" required minlength="6" maxlength="30" inputmode="tel" /></label>
+          <label>Khu vực<input name="area" maxlength="120" placeholder="VD: Quận 7, TP.HCM" /></label>
+          <label>Lời nhắn<textarea name="message" maxlength="1000" placeholder="Mục tiêu, nhu cầu hoặc giới thiệu ngắn"></textarea></label>
+          <button class="btn btn-primary full" type="submit">Gửi đăng ký</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="cua-hang">
+      <div class="section-head">
+        <div><p class="eyebrow">CỬA HÀNG</p><h2>Đồ tập &amp; dinh dưỡng</h2></div>
+        <div class="chips" id="catChips"></div>
+      </div>
+      <div class="grid four" id="productList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#top"><span class="brand-mark">V</span>VITAL<b>FIT</b></a>
+    <p class="muted">© <span id="year"></span> VitalFit · Tập đúng, sống khỏe.</p>
+    <a class="muted small" href="admin.html">Quản lý</a>
+  </footer>
+
+  <div class="drawer-bg" id="drawerBg" hidden></div>
+  <aside class="drawer" id="cart" aria-label="Giỏ hàng" hidden>
+    <div class="drawer-head"><h3>Giỏ hàng</h3><button class="x" id="cartClose" aria-label="Đóng">×</button></div>
+    <div class="drawer-body" id="cartBody"></div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="shop-config.js"></script>
+  <script src="common.js?v=1.0.0"></script>
+  <script src="home.js?v=1.0.0"></script>
+</body>
+</html>
