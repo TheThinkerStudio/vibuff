@@ -1,6 +1,6 @@
 /* VitalFit trang quản lý: sản phẩm, đơn hàng, phòng tập, PT, đăng ký liên kết. */
 (function () {
-  const { db, isMissingTable, session, signIn, signOut, esc, money, safeUrl, toast } = window.VF;
+  const { db, isMissingTable, session, signIn, signOut, sendReset, takeRecoveryFromUrl, setPassword, esc, money, safeUrl, toast } = window.VF;
   const root = document.getElementById('admin');
   const $ = (s) => root.querySelector(s);
 
@@ -66,13 +66,54 @@
         <label>Email<input name="email" type="email" required autocomplete="username" /></label>
         <label>Mật khẩu<input name="password" type="password" required autocomplete="current-password" /></label>
         <button class="btn btn-primary full" type="submit">Đăng nhập</button>
+        <button class="btn btn-text full" type="button" id="forgot">Quên mật khẩu?</button>
       </form>`;
+    $('#forgot').addEventListener('click', renderForgot);
     $('#loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(e.target)), btn = e.target.querySelector('button');
       btn.disabled = true;
       try { await signIn(f.email.trim(), f.password); await start(); }
       catch (err) { toast(err.message === 'Invalid login credentials' ? 'Sai email hoặc mật khẩu.' : err.message, true); btn.disabled = false; }
+    });
+  }
+
+  function renderForgot() {
+    document.getElementById('logout').hidden = true;
+    root.innerHTML = `
+      <form class="card form login" id="forgotForm">
+        <h2>Lấy lại mật khẩu</h2>
+        <p class="muted small">Nhập email quản trị. VitalFit sẽ gửi đường dẫn đặt mật khẩu mới vào hộp thư (xem cả mục Spam).</p>
+        <label>Email<input name="email" type="email" required autocomplete="username" /></label>
+        <button class="btn btn-primary full" type="submit">Gửi email khôi phục</button>
+        <button class="btn btn-text full" type="button" id="backLogin">← Quay lại đăng nhập</button>
+      </form>`;
+    $('#backLogin').addEventListener('click', () => renderLogin());
+    $('#forgotForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
+      try { await sendReset(e.target.elements.email.value.trim()); renderLogin('Nếu email đã đăng ký, đường dẫn đặt lại mật khẩu đã được gửi. Mở email trên máy này để đặt mật khẩu mới.'); }
+      catch (err) { toast(err.status === 429 ? 'Bạn gửi quá nhiều lần, chờ một lúc rồi thử lại.' : err.message, true); btn.disabled = false; }
+    });
+  }
+
+  function renderNewPassword() {
+    document.getElementById('logout').hidden = true;
+    root.innerHTML = `
+      <form class="card form login" id="newPwForm">
+        <h2>Đặt mật khẩu mới</h2>
+        <p class="muted small">Mật khẩu này dùng chung cho trang Quản lý và app VitalFit Lịch tập.</p>
+        <label>Mật khẩu mới<input name="password" type="password" minlength="8" required autocomplete="new-password" /></label>
+        <label>Nhập lại mật khẩu<input name="confirm" type="password" minlength="8" required autocomplete="new-password" /></label>
+        <button class="btn btn-primary full" type="submit">Cập nhật mật khẩu</button>
+      </form>`;
+    $('#newPwForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target.elements;
+      if (f.password.value !== f.confirm.value) return toast('Hai mật khẩu chưa khớp.', true);
+      const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
+      try { await setPassword(f.password.value); toast('Đã cập nhật mật khẩu mới.'); await start(); }
+      catch (err) { toast(err.message, true); btn.disabled = false; }
     });
   }
 
@@ -305,5 +346,8 @@
   });
 
   document.getElementById('logout').addEventListener('click', async () => { await signOut(); renderLogin(); });
-  start();
+  const back = takeRecoveryFromUrl();
+  if (back && back.error) renderLogin(`Đường dẫn khôi phục đã hết hạn hoặc không hợp lệ (${back.error}). Gửi lại email nhé.`);
+  else if (back && back.recovery) renderNewPassword();
+  else start();
 })();

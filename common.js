@@ -51,6 +51,21 @@
       return d.access_token;
     } catch { session.write(null); return null; }
   }
+  // Gửi email đặt lại mật khẩu, link quay về trang hiện tại (cần có trong Redirect URLs của Supabase Auth).
+  async function sendReset(email) {
+    const back = location.origin + location.pathname;
+    return request(`/auth/v1/recover?redirect_to=${encodeURIComponent(back)}`, 'POST', { email });
+  }
+  // Link trong email trả về #access_token=...&type=recovery: lưu phiên và báo là đang khôi phục.
+  function takeRecoveryFromUrl() {
+    const f = new URLSearchParams(location.hash.slice(1));
+    if (f.get('error_description')) { history.replaceState(null, '', location.pathname); return { error: f.get('error_description') }; }
+    if (!f.get('access_token') || !f.get('refresh_token')) return null;
+    session.write({ access_token: f.get('access_token'), refresh_token: f.get('refresh_token'), expires_at: Date.now() + Number(f.get('expires_in') || 3600) * 1000 });
+    history.replaceState(null, '', location.pathname);
+    return { recovery: f.get('type') === 'recovery' };
+  }
+  async function setPassword(password) { return request('/auth/v1/user', 'PUT', { password }, await token()); }
   async function signOut() {
     const t = await token();
     if (t) { try { await request('/auth/v1/logout', 'POST', {}, t); } catch { /* vẫn đăng xuất ở máy */ } }
@@ -106,5 +121,5 @@
     ],
   };
 
-  window.VF = { BASE, request, db, isMissingTable, session, signIn, signOut, token, esc, money, safeUrl, toast, SAMPLE, ApiError };
+  window.VF = { BASE, request, db, isMissingTable, session, signIn, signOut, sendReset, takeRecoveryFromUrl, setPassword, token, esc, money, safeUrl, toast, SAMPLE, ApiError };
 })();
