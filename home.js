@@ -224,6 +224,7 @@
     saveCart();
     $('#statGyms').textContent = gyms.length; $('#statPts').textContent = trainers.length; $('#statProducts').textContent = products.length;
     renderGyms(); renderTrainers(); renderProducts();
+    dispatchEvent(new Event('vf:rendered'));
     if (state.sample) document.body.insertAdjacentHTML('afterbegin', '<div class="preview-bar">Bản xem trước với dữ liệu mẫu. Sản phẩm thật sẽ hiện khi bạn thêm trong trang Quản lý.</div>');
   })();
 })();
