@@ -33,3 +33,8 @@
 .bar-col i{display:block;width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(#36f58c,#1d8a50)}
 .bar-col .v{font-size:11px;color:#cfe2d6;font-weight:700}.bar-col small{font-size:11px;color:var(--muted)}
 .gap{color:var(--warn)}.ok{color:var(--neon);font-weight:700}
+
+/* Chặn phóng to khi chạm đôi trên điện thoại (vẫn cho chụm 2 ngón); ô nhập 16px để iPhone không tự phóng to. */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,input,select,textarea,label,[role="button"]{touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){input,select,textarea{font-size:16px!important}}

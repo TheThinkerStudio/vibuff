@@ -183,3 +183,8 @@ canvas.pulse{display:block;width:100%;height:100%}
   .close-inner{gap:20px}
 }
 @media(prefers-reduced-motion:reduce){.hero-bpm i,.close-bpm i{animation:none}}
+
+/* Chặn phóng to khi chạm đôi trên điện thoại (vẫn cho chụm 2 ngón); ô nhập 16px để iPhone không tự phóng to. */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,input,select,textarea,label,[role="button"]{touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){input,select,textarea{font-size:16px!important}}
