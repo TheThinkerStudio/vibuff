@@ -9,11 +9,11 @@
     stats: { label: 'Thống kê' },
     products: {
       label: 'Sản phẩm', table: 'shop_products', order: 'sort_order.asc,created_at.desc',
-      title: (r) => r.name, sub: (r) => [r.category, r.sale_price != null ? `${money(r.sale_price)} (gốc ${money(r.price)})` : money(r.price), r.stock == null ? 'Không giới hạn' : `Kho: ${r.stock}`].filter(Boolean).join(' · '),
+      title: (r) => r.name, sub: (r) => [r.category, r.affiliate_url ? 'Affiliate' : '', r.sale_price != null ? `${money(r.sale_price)} (gốc ${money(r.price)})` : money(r.price), r.stock == null ? 'Không giới hạn' : `Kho: ${r.stock}`].filter(Boolean).join(' · '),
       fields: [
         ['name', 'Tên sản phẩm', 'text', true], ['category', 'Danh mục', 'text'], ['price', 'Giá (đồng)', 'number', true], ['sale_price', 'Giá khuyến mãi (để trống nếu không)', 'number'],
         ['stock', 'Tồn kho (để trống = không giới hạn)', 'number'], ['sort_order', 'Thứ tự hiển thị (nhỏ lên trước)', 'number'],
-        ['image_url', 'Ảnh sản phẩm', 'image'], ['description', 'Mô tả', 'textarea'], ['is_active', 'Đang bán', 'bool'],
+        ['affiliate_url', 'Link affiliate (có link thì nút mua mở sang Shopee, không qua giỏ hàng)', 'url'], ['image_url', 'Ảnh sản phẩm', 'image'], ['description', 'Mô tả', 'textarea'], ['is_active', 'Đang bán', 'bool'],
       ],
     },
     orders: { label: 'Đơn hàng', table: 'shop_orders', order: 'created_at.desc' },
