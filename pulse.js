@@ -1,4 +1,4 @@
-/* VitalFit: trải nghiệm cuộn.
+/* Vibuff: trải nghiệm cuộn.
    1. Gắn bộ máy scroll-craft (scrollcraft/scrollcraft.js) vào trang.
    2. Dấu ấn riêng của trang: đường nhịp tim chạy theo tốc độ cuộn. Cuộn nhanh thì
       nhịp tăng và sóng cao lên, dừng tay thì nhịp chậm dần về mức nghỉ. */

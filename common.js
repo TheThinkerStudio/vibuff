@@ -1,4 +1,4 @@
-/* VitalFit trang chủ: tiện ích dùng chung cho trang chủ và trang quản lý. */
+/* Vibuff trang chủ: tiện ích dùng chung cho trang chủ và trang quản lý. */
 (function () {
   const CFG = window.VITALFIT_CONFIG || {};
   const BASE = (CFG.supabaseUrl || '').replace(/\/$/, '');
@@ -103,7 +103,7 @@
   /* Dữ liệu mẫu, chỉ dùng khi bảng trên Supabase chưa được tạo. */
   const SAMPLE = {
     partner_gyms: [
-      { id: 's-g1', name: 'Neon Fitness Center', area: 'Quận 7, TP.HCM', address: '12 Nguyễn Thị Thập', phone: '0900 000 001', perks: 'Giảm 10% thẻ tháng cho thành viên VitalFit', map_url: '', image_url: '' },
+      { id: 's-g1', name: 'Neon Fitness Center', area: 'Quận 7, TP.HCM', address: '12 Nguyễn Thị Thập', phone: '0900 000 001', perks: 'Giảm 10% thẻ tháng cho thành viên Vibuff', map_url: '', image_url: '' },
       { id: 's-g2', name: 'Iron House Gym', area: 'Bình Thạnh, TP.HCM', address: '88 Điện Biên Phủ', phone: '0900 000 002', perks: 'Tập thử miễn phí 3 buổi', map_url: '', image_url: '' },
       { id: 's-g3', name: 'Lotus Strength', area: 'Cầu Giấy, Hà Nội', address: '25 Trần Duy Hưng', phone: '0900 000 003', perks: 'Có khu tạ tự do và lớp HIIT', map_url: '', image_url: '' },
     ],
@@ -116,7 +116,7 @@
     shop_products: [
       { id: 's-p1', name: 'Whey Isolate 2lb', category: 'Dinh dưỡng', price: 1150000, sale_price: 990000, stock: 12, description: '25g protein mỗi muỗng, vị socola.', image_url: '' },
       { id: 's-p2', name: 'Găng tay tập tạ', category: 'Phụ kiện', price: 220000, sale_price: null, stock: 30, description: 'Đệm lòng bàn tay, quấn cổ tay.', image_url: '' },
-      { id: 's-p3', name: 'Áo tank top VitalFit', category: 'Quần áo', price: 290000, sale_price: 249000, stock: 20, description: 'Vải thun lạnh, thoáng khí.', image_url: '' },
+      { id: 's-p3', name: 'Áo tank top Vibuff', category: 'Quần áo', price: 290000, sale_price: 249000, stock: 20, description: 'Vải thun lạnh, thoáng khí.', image_url: '' },
       { id: 's-p4', name: 'Bình lắc 700ml', category: 'Phụ kiện', price: 120000, sale_price: null, stock: 0, description: 'Có lưới đánh tan bột.', image_url: '' },
     ],
   };
