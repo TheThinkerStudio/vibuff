@@ -1,0 +1,28 @@
+-- 25 sản phẩm affiliate Shopee (22/12/2026). Chạy sau san-pham-affiliate.sql. Chạy lại không tạo trùng.
+insert into public.shop_products (name, category, price, image_url, affiliate_url, sort_order) values
+  ('Dây kéo lưng kết hợp quấn cổ tay', 'Phụ kiện Gym', 32000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/01-day-keo-lung-ket-hop-quan-co-tay.webp', 'https://s.shopee.vn/4VfKJKTCEs', 10),
+  ('Găng tay kèm dây kéo lưng đa năng', 'Phụ kiện Gym', 63000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/02-gang-tay-kem-day-keo-lung-da-nang.webp', 'https://s.shopee.vn/6AnYIQuHM8', 20),
+  ('Đai lưng tập tạ bản rộng 15,5 cm', 'Phụ kiện Gym', 130000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/03-dai-lung-tap-ta-ban-rong-15-5-cm.webp', 'https://s.shopee.vn/6L6yUt7TDf', 30),
+  ('Áo oversize GYMSQUAD Stay Hard', 'Trang phục Gym', 239000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/04-ao-oversize-gymsquad-stay-hard.webp', 'https://s.shopee.vn/115S9J5gjC', 40),
+  ('Áo oversize "Muốn nghỉ tập"', 'Trang phục Gym', 191658, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/05-ao-oversize-muon-nghi-tap.webp', 'https://s.shopee.vn/80FCUBqb7Y', 50),
+  ('Áo thun oversize Immortal cotton 260gsm', 'Trang phục Gym', 187230, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/06-ao-thun-oversize-immortal-cotton-260gsm.webp', 'https://s.shopee.vn/BWL9pG6Xe', 60),
+  ('Áo tập gym nam ôm body co giãn 4 chiều', 'Trang phục Gym', 123710, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/07-ao-tap-gym-nam-om-body-co-gian-4-chieu.webp', 'https://s.shopee.vn/AAJh4Kb9DV', 70),
+  ('Áo thun thể thao Coolmate Basics', 'Trang phục Gym', 84000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/08-ao-thun-the-thao-coolmate-basics.webp', 'https://s.shopee.vn/60U86mAW2V', 80),
+  ('Áo thun thể thao Lei-Ning 361', 'Trang phục Gym', 228750, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/09-ao-thun-the-thao-lei-ning-361.webp', 'https://s.shopee.vn/9pgqg22hZB', 90),
+  ('Quần short 2 lớp Lei-Ning 361', 'Trang phục Gym', 189864, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/10-quan-short-2-lop-lei-ning-361.webp', 'https://s.shopee.vn/2BHPXt2Imd', 100),
+  ('Quần đùi 5 inch Lei-Ning 361', 'Trang phục Gym', 128250, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/11-quan-dui-5-inch-lei-ning-361.webp', 'https://s.shopee.vn/115S9mFyLP', 110),
+  ('Quần gió ống suông Lei-Ning 361', 'Trang phục Gym', 305000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/12-quan-gio-ong-suong-lei-ning-361.webp', 'https://s.shopee.vn/4qIAis8xzt', 120),
+  ('Quần dài thể thao ống suông Vina Authentic', 'Trang phục Gym', 172000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/13-quan-dai-the-thao-ong-suong-vina-authentic.webp', 'https://s.shopee.vn/AUwXTOtuqX', 130),
+  ('Bình lắc YOLO SPORT 600 ml', 'Shaker, bình nước', 69000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/14-binh-lac-yolo-sport-600-ml.webp', 'https://s.shopee.vn/20xzLtn5aq', 140),
+  ('Bình lắc LocknLock 800 ml có quai', 'Shaker, bình nước', 185340, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/15-binh-lac-locknlock-800-ml-co-quai.webp', 'https://s.shopee.vn/3LTMwNPoTD', 150),
+  ('Shaker bình lắc thể thao', 'Shaker, bình nước', 107098, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/16-shaker-binh-lac-the-thao.webp', 'https://s.shopee.vn/4B2TvvYP8J', 160),
+  ('Bình nước thể thao UUMIR 2 lít', 'Shaker, bình nước', 130600, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/17-binh-nuoc-the-thao-uumir-2-lit.webp', 'https://s.shopee.vn/4B2TvyC5Ui', 170),
+  ('Bình nước 2 lít có vạch PTLUXURY', 'Shaker, bình nước', 75000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/18-binh-nuoc-2-lit-co-vach-ptluxury.webp', 'https://s.shopee.vn/4VfKKdYyRc', 180),
+  ('Bình giữ nhiệt GOGLET 3 cỡ', 'Shaker, bình nước', 201600, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/19-binh-giu-nhiet-goglet-3-co.webp', 'https://s.shopee.vn/9AR9tFyOiA', 190),
+  ('Bình giữ nhiệt TopGifts 1 lít có quai', 'Shaker, bình nước', 195900, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/20-binh-giu-nhiet-topgifts-1-lit-co-quai.webp', 'https://s.shopee.vn/6L6yW4jDOb', 200),
+  ('Hũ đựng bột whey, creatine, BCAA', 'Shaker, bình nước', 74264, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/21-hu-dung-bot-whey-creatine-bcaa.webp', 'https://s.shopee.vn/4B2TwAkuGd', 210),
+  ('Bình đựng bột Ostrovit 100 ml', 'Shaker, bình nước', 96000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/22-binh-dung-bot-ostrovit-100-ml.webp', 'https://s.shopee.vn/3LTMwg0bkn', 220),
+  ('Bộ 15 hộp đựng thực phẩm DELI x VUSIGN', 'Meal Prep', 69000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/23-bo-15-hop-dung-thuc-pham-deli-x-vusign.webp', 'https://s.shopee.vn/1gL8xeezzN', 230),
+  ('Túi đựng hộp cơm Allieuka chống nước', 'Meal Prep', 143000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/24-tui-dung-hop-com-allieuka-chong-nuoc.webp', 'https://s.shopee.vn/7Ag5VnjvTL', 240),
+  ('Túi giữ nhiệt COBACOOK', 'Meal Prep', 107000, 'https://thethinkerstudio.github.io/vitalfit/cua-hang/25-tui-giu-nhiet-cobacook.webp', 'https://s.shopee.vn/8Ks2tzIH4b', 250)
+on conflict (affiliate_url) do nothing;
