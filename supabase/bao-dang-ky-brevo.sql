@@ -29,7 +29,7 @@ begin
     '<br><b>SĐT/Zalo:</b> ' || replace(replace(coalesce(new.phone,''),'<','&lt;'),'>','&gt;') ||
     '<br><b>Khu vực:</b> ' || replace(replace(coalesce(new.area,''),'<','&lt;'),'>','&gt;') ||
     '<br><b>Lời nhắn:</b> ' || replace(replace(coalesce(new.message,''),'<','&lt;'),'>','&gt;') ||
-    '</p><p><a href="https://thethinkerstudio.github.io/vibuff-admin/admin.html">Mở trang quản lý</a></p>';
+    '</p><p><a href="https://thethinkerstudio.github.io/vibuff/admin.html">Mở trang quản lý</a></p>';
   perform net.http_post(
     url := 'https://api.brevo.com/v3/smtp/email',
     headers := jsonb_build_object('api-key', k, 'Content-Type', 'application/json', 'accept', 'application/json'),
