@@ -11,7 +11,7 @@
       label: 'Sản phẩm', table: 'shop_products', order: 'sort_order.asc,created_at.desc',
       title: (r) => r.name, sub: (r) => [r.category, r.affiliate_url ? 'Affiliate' : '', r.sale_price != null ? `${money(r.sale_price)} (gốc ${money(r.price)})` : money(r.price), r.stock == null ? 'Không giới hạn' : `Kho: ${r.stock}`].filter(Boolean).join(' · '),
       fields: [
-        ['name', 'Tên sản phẩm', 'text', true], ['category', 'Danh mục', 'text'], ['price', 'Giá (đồng)', 'number', true], ['sale_price', 'Giá khuyến mãi (để trống nếu không)', 'number'],
+        ['name', 'Tên sản phẩm', 'text', true], ['category', 'Nhóm hàng', 'category', true], ['price', 'Giá (đồng)', 'number', true], ['sale_price', 'Giá khuyến mãi (để trống nếu không)', 'number'],
         ['stock', 'Tồn kho (để trống = không giới hạn)', 'number'], ['sort_order', 'Thứ tự hiển thị (nhỏ lên trước)', 'number'],
         ['affiliate_url', 'Link affiliate (có link thì nút mua mở sang Shopee, không qua giỏ hàng)', 'url'], ['image_url', 'Ảnh sản phẩm', 'image'], ['description', 'Mô tả', 'textarea'], ['is_active', 'Đang bán', 'bool'],
       ],
@@ -185,6 +185,10 @@
       if (type === 'bool') return `<label class="check wide"><input type="checkbox" name="${k}" ${row[k] !== false ? 'checked' : ''} />${label}</label>`;
       if (type === 'textarea') return `<label class="wide">${label}<textarea name="${k}">${esc(v)}</textarea></label>`;
       if (type === 'gym') return `<label>${label}<select name="${k}"><option value="">Không chọn</option>${state.gyms.map((g) => `<option value="${esc(g.id)}" ${g.id === v ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>`;
+      if (type === 'category') {
+        const cats = [...new Set([...(SHOP.shopCategories || []), ...(v ? [v] : [])])];
+        return `<label>${label}<select name="${k}" ${req ? 'required' : ''}><option value="">Chọn nhóm</option>${cats.map((c) => `<option ${c === v ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>`;
+      }
       if (type === 'image') return `<label class="wide">${label}<div class="img-field">${safeUrl(v) ? `<img src="${esc(safeUrl(v))}" alt="" id="imgPreview" />` : ''}<input type="file" accept="image/*" data-upload="${k}" /></div><input name="${k}" value="${esc(v)}" placeholder="…hoặc dán link ảnh https://" /></label>`;
       return `<label>${label}<input name="${k}" type="${type === 'number' ? 'number' : type === 'url' ? 'url' : 'text'}" ${type === 'number' ? 'min="0" step="1"' : ''} value="${esc(v)}" ${req ? 'required' : ''} /></label>`;
     };

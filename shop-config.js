@@ -13,4 +13,6 @@ window.VITALFIT_SHOP = {
   // Tiêu chuẩn nhận PT: số năm kinh nghiệm tối thiểu và có bắt buộc chứng chỉ hay không.
   ptMinYears: 1,
   ptRequireCertificate: true,
+  // Nhóm hàng trong tab Cửa hàng, hiện theo đúng thứ tự này. Trang quản lý cũng dùng danh sách này.
+  shopCategories: ['Phụ kiện Gym', 'Trang phục Gym', 'Shaker, bình nước', 'Meal Prep', 'Supplement', 'Giày Gym'],
 };
