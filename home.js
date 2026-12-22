@@ -1,4 +1,4 @@
-/* VitalFit trang chủ: phòng tập, PT, đăng ký liên kết, cửa hàng và giỏ hàng. */
+/* Vibuff trang chủ: phòng tập, PT, đăng ký liên kết, cửa hàng và giỏ hàng. */
 (function () {
   const { db, isMissingTable, esc, money, safeUrl, toast, SAMPLE } = window.VF;
   const SHOP = window.VITALFIT_SHOP || {};
@@ -144,7 +144,7 @@
     try {
       const r = await db.rpc('place_shop_order', { p_name: f.name, p_phone: f.phone, p_address: f.address, p_note: f.note || '', p_payment: f.payment || 'cod', p_items: state.cart.map((c) => ({ id: c.id, qty: c.qty })) });
       state.cart = []; state.checkout = false; saveCart();
-      $('#cartBody').innerHTML = `<div class="success"><div class="big">✓</div><h3>Đặt hàng thành công</h3><p>Mã đơn <b>${esc(r.code)}</b> · Tổng ${money(r.total + (Number(SHOP.shippingFee) || 0))}</p><p class="muted small">VitalFit sẽ gọi xác nhận trong thời gian sớm nhất${SHOP.hotline ? `. Hỗ trợ: ${esc(SHOP.hotline)}` : ''}.</p></div>`;
+      $('#cartBody').innerHTML = `<div class="success"><div class="big">✓</div><h3>Đặt hàng thành công</h3><p>Mã đơn <b>${esc(r.code)}</b> · Tổng ${money(r.total + (Number(SHOP.shippingFee) || 0))}</p><p class="muted small">Vibuff sẽ gọi xác nhận trong thời gian sớm nhất${SHOP.hotline ? `. Hỗ trợ: ${esc(SHOP.hotline)}` : ''}.</p></div>`;
       refreshProducts();
     } catch (e) {
       toast(e.message || 'Không gửi được đơn hàng.', true);
@@ -193,7 +193,7 @@
       const row = { kind: f.kind, name: f.name.trim(), phone: f.phone.trim(), area: f.area.trim() || null, message: f.message.trim() || null };
       if (f.kind === 'pt') Object.assign(row, { specialty: f.specialty.trim() || null, experience_years: f.experience_years === '' ? null : Math.round(Number(f.experience_years)), certificate: f.certificate.trim() || null, contact_url: f.contact_url.trim() || null });
       await window.VF.request('/rest/v1/partner_requests', 'POST', row);
-      form.reset(); syncJoinKind(); toast('Đã gửi! VitalFit sẽ liên hệ với bạn sớm.');
+      form.reset(); syncJoinKind(); toast('Đã gửi! Vibuff sẽ liên hệ với bạn sớm.');
     } catch (err) { toast(err.message || 'Gửi thất bại, thử lại sau.', true); }
     btn.disabled = false;
   });

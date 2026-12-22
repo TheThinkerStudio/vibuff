@@ -1,4 +1,4 @@
--- Báo email cho chủ VitalFit mỗi khi có người gửi form "Liên kết" ở trang chủ (bảng partner_requests).
+-- Báo email cho chủ Vibuff mỗi khi có người gửi form "Liên kết" ở trang chủ (bảng partner_requests).
 -- Gửi qua Brevo API bằng pg_net. Khóa và địa chỉ email nằm trong Supabase Vault, KHÔNG nằm trong repo công khai.
 --
 -- Trước khi chạy file này, chủ dự án tự tạo 3 secret trong Supabase (SQL Editor), thay giá trị trong ngoặc:
@@ -24,19 +24,19 @@ begin
   select decrypted_secret into s from vault.decrypted_secrets where name = 'notify_sender';
   select decrypted_secret into t from vault.decrypted_secrets where name = 'notify_email';
   if k is null or s is null or t is null then return new; end if;
-  html := '<h2>Đăng ký mới trên VitalFit</h2><p><b>Loại:</b> ' || coalesce(kinds->>new.kind, new.kind, '') ||
+  html := '<h2>Đăng ký mới trên Vibuff</h2><p><b>Loại:</b> ' || coalesce(kinds->>new.kind, new.kind, '') ||
     '<br><b>Tên:</b> ' || replace(replace(coalesce(new.name,''),'<','&lt;'),'>','&gt;') ||
     '<br><b>SĐT/Zalo:</b> ' || replace(replace(coalesce(new.phone,''),'<','&lt;'),'>','&gt;') ||
     '<br><b>Khu vực:</b> ' || replace(replace(coalesce(new.area,''),'<','&lt;'),'>','&gt;') ||
     '<br><b>Lời nhắn:</b> ' || replace(replace(coalesce(new.message,''),'<','&lt;'),'>','&gt;') ||
-    '</p><p><a href="https://thethinkerstudio.github.io/vitalfit/admin.html">Mở trang quản lý</a></p>';
+    '</p><p><a href="https://thethinkerstudio.github.io/vibuff-admin/admin.html">Mở trang quản lý</a></p>';
   perform net.http_post(
     url := 'https://api.brevo.com/v3/smtp/email',
     headers := jsonb_build_object('api-key', k, 'Content-Type', 'application/json', 'accept', 'application/json'),
     body := jsonb_build_object(
-      'sender', jsonb_build_object('email', s, 'name', 'VitalFit'),
+      'sender', jsonb_build_object('email', s, 'name', 'Vibuff'),
       'to', jsonb_build_array(jsonb_build_object('email', t)),
-      'subject', 'VitalFit: đăng ký mới (' || coalesce(kinds->>new.kind, new.kind, '') || ') - ' || left(coalesce(new.name,''), 60),
+      'subject', 'Vibuff: đăng ký mới (' || coalesce(kinds->>new.kind, new.kind, '') || ') - ' || left(coalesce(new.name,''), 60),
       'htmlContent', html));
   return new;
 exception when others then

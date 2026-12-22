@@ -1,4 +1,4 @@
-# Trang chủ VitalFit theo skill scroll-craft
+# Trang chủ Vibuff theo skill scroll-craft
 
 _Tự soạn, chưa phỏng vấn._ Chủ dự án chỉ yêu cầu "áp dụng skill vào web", nên các câu trả lời dưới đây là quyết định của Claude, có thể đổi.
 

@@ -1,4 +1,4 @@
-/* VitalFit trang quản lý: sản phẩm, đơn hàng, phòng tập, PT, đăng ký liên kết. */
+/* Vibuff trang quản lý: sản phẩm, đơn hàng, phòng tập, PT, đăng ký liên kết. */
 (function () {
   const { db, isMissingTable, session, signIn, signOut, sendReset, takeRecoveryFromUrl, setPassword, esc, money, safeUrl, toast } = window.VF;
   const root = document.getElementById('admin');
@@ -23,7 +23,7 @@
       fields: [
         ['name', 'Tên phòng tập', 'text', true], ['area', 'Khu vực', 'text'], ['address', 'Địa chỉ', 'text'], ['phone', 'Số điện thoại', 'text'],
         ['map_url', 'Link Google Maps', 'url'], ['sort_order', 'Thứ tự hiển thị', 'number'], ['image_url', 'Ảnh', 'image'],
-        ['perks', 'Ưu đãi cho thành viên VitalFit', 'textarea'], ['is_active', 'Hiện trên trang', 'bool'],
+        ['perks', 'Ưu đãi cho thành viên Vibuff', 'textarea'], ['is_active', 'Hiện trên trang', 'bool'],
       ],
     },
     trainers: {
@@ -61,7 +61,7 @@
     root.innerHTML = `
       <form class="card form login" id="loginForm">
         <h2>Đăng nhập quản lý</h2>
-        <p class="muted small">Dùng tài khoản quản trị của app VitalFit Lịch tập.</p>
+        <p class="muted small">Dùng tài khoản quản trị của app Vibuff Lịch tập.</p>
         ${msg ? `<p class="notice">${esc(msg)}</p>` : ''}
         <label>Email<input name="email" type="email" required autocomplete="username" /></label>
         <label>Mật khẩu<input name="password" type="password" required autocomplete="current-password" /></label>
@@ -83,7 +83,7 @@
     root.innerHTML = `
       <form class="card form login" id="forgotForm">
         <h2>Lấy lại mật khẩu</h2>
-        <p class="muted small">Nhập email quản trị. VitalFit sẽ gửi đường dẫn đặt mật khẩu mới vào hộp thư (xem cả mục Spam).</p>
+        <p class="muted small">Nhập email quản trị. Vibuff sẽ gửi đường dẫn đặt mật khẩu mới vào hộp thư (xem cả mục Spam).</p>
         <label>Email<input name="email" type="email" required autocomplete="username" /></label>
         <button class="btn btn-primary full" type="submit">Gửi email khôi phục</button>
         <button class="btn btn-text full" type="button" id="backLogin">← Quay lại đăng nhập</button>
@@ -102,7 +102,7 @@
     root.innerHTML = `
       <form class="card form login" id="newPwForm">
         <h2>Đặt mật khẩu mới</h2>
-        <p class="muted small">Mật khẩu này dùng chung cho trang Quản lý và app VitalFit Lịch tập.</p>
+        <p class="muted small">Mật khẩu này dùng chung cho trang Quản lý và app Vibuff Lịch tập.</p>
         <label>Mật khẩu mới<input name="password" type="password" minlength="8" required autocomplete="new-password" /></label>
         <label>Nhập lại mật khẩu<input name="confirm" type="password" minlength="8" required autocomplete="new-password" /></label>
         <button class="btn btn-primary full" type="submit">Cập nhật mật khẩu</button>
